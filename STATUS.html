@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RT 04 Dusun Caturkarya - Status</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background-color: white;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #4ade80;
+            padding: 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .logo-container {
+            width: 4rem;
+            height: 4rem;
+            background-color: white;
+            border: 2px solid #fbbf24;
+            border-radius: 0.375rem;
+            padding: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .header-title h1 {
+            font-size: 1.125rem;
+            font-weight: normal;
+            color: black;
+        }
+
+        .header-title h2 {
+            font-size: 1.5rem;
+            font-weight: normal;
+            color: black;
+        }
+
+        /* Navigation */
+        .nav-desktop {
+            display: none;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .nav-desktop a {
+            background: none;
+            border: none;
+            color: black;
+            padding: 0.25rem 0.75rem;
+            cursor: pointer;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .nav-desktop a:hover {
+            background-color: #86efac;
+        }
+
+        .nav-desktop a.active {
+            text-decoration: underline;
+        }
+
+        .nav-desktop .separator {
+            color: black;
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+            color: black;
+            border-radius: 0.25rem;
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: #86efac;
+        }
+
+        .nav-mobile {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #22c55e;
+        }
+
+        .nav-mobile.active {
+            display: block;
+        }
+
+        .nav-mobile a {
+            display: block;
+            width: 100%;
+            background: none;
+            border: none;
+            color: black;
+            padding: 0.5rem 0.75rem;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-mobile a:hover {
+            background-color: #86efac;
+        }
+
+        .nav-mobile a.active {
+            text-decoration: underline;
+        }
+
+        /* Form Page */
+        .form-container {
+            max-width: 56rem;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row label {
+            font-size: 1rem;
+        }
+
+        .form-row input,
+        .form-row select {
+            flex: 1;
+            padding: 0.75rem;
+            background-color: #d1d5db;
+            border: none;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .arrow-box {
+            display: none;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #d1d5db;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .calendar-icon {
+            width: 2rem;
+            height: 2rem;
+            background-color: #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .btn-blue {
+            background-color: #93c5fd;
+        }
+
+        .btn-blue:hover {
+            background-color: #60a5fa;
+        }
+
+        .btn-red {
+            background-color: #fca5a5;
+        }
+
+        .btn-red:hover {
+            background-color: #f87171;
+        }
+
+        /* Status Page */
+        .status-success {
+            padding: 1rem;
+            background-color: #4ade80;
+            text-align: center;
+            font-size: 1.125rem;
+            border-radius: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-error {
+            padding: 1rem;
+            background-color: #fca5a5;
+            text-align: center;
+            font-size: 1.125rem;
+            border-radius: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-download {
+            padding: 1.25rem;
+            background-color: #ef4444;
+            color: white;
+            text-align: center;
+            font-size: 1.125rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            border: none;
+            width: 100%;
+            border-radius: 0.25rem;
+        }
+
+        .btn-download:hover {
+            background-color: #dc2626;
+        }
+
+        .btn-download:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .header {
+                padding: 1rem 2rem;
+            }
+
+            .logo-container {
+                width: 5rem;
+                height: 5rem;
+            }
+
+            .header-title h1 {
+                font-size: 1.5rem;
+            }
+
+            .header-title h2 {
+                font-size: 1.875rem;
+            }
+
+            .nav-desktop {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .form-container {
+                padding: 2.5rem;
+            }
+
+            .form-row {
+                flex-direction: row;
+                align-items: center;
+                gap: 1.25rem;
+            }
+
+            .form-row label {
+                width: 12rem;
+                font-size: 1.125rem;
+            }
+
+            .arrow-box {
+                display: flex;
+            }
+
+            .button-group {
+                justify-content: flex-end;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo-container">
+                    <img src="https://www.inhilkab.go.id/assets/portal/img/logos/logo-inhil-big.png" alt="Logo Indragiri Hilir">
+                </div>
+                <div class="header-title">
+                    <h1>RT 04</h1>
+                    <h2>Dusun Caturkarya</h2>
+                </div>
+            </div>
+            
+            <nav class="nav-desktop" id="navDesktop">
+                <a href="HOME.html">Home</a>
+                <span class="separator">|</span>
+                <a href="AJUKAN SURAT.html">Ajukan Surat</a>
+                <span class="separator">|</span>
+                <a href="STATUS.html" class="active">Status</a>
+                <span class="separator">|</span>
+                <a href="PROFIL.html">Profil</a>
+                <span class="separator">|</span>
+                <a href="LOGIN.html">Logout</a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        
+        <nav class="nav-mobile" id="navMobile">
+            <a href="HOME.html">Home</a>
+            <a href="AJUKAN SURAT.html">Ajukan Surat</a>
+            <a href="STATUS.html" class="active">Status</a>
+            <a href="PROFIL.html">Profil</a>
+            <a href="LOGIN.html">Logout</a>
+        </nav>
+    </div>
+
+    <!-- Status Page -->
+    <div class="form-container">
+        <div class="form-row">
+            <label>Id Surat :</label>
+            <input type="text" value="SRT-001-2024" readonly>
+            <div class="arrow-box">→</div>
+        </div>
+        <div class="form-row">
+            <label>Jenis :</label>
+            <input type="text" value="Surat Keterangan Domisili" readonly>
+            <div class="arrow-box">→</div>
+        </div>
+        <div class="form-row">
+            <label>Status :</label>
+            <input type="text" value="Disetujui" readonly>
+            <div class="arrow-box">→</div>
+        </div>
+        <div class="form-row">
+            <label>Tanggal :</label>
+            <input type="text" value="2024-01-15" readonly>
+            <div class="calendar-icon">📅</div>
+        </div>
+        <div class="form-row" style="align-items: flex-start;">
+            <label>Aksi :</label>
+            <div style="flex: 1;">
+                <div id="statusMessage" class="status-success">
+                    Berhasil!!! Surat Telah Disetujui
+                </div>
+                <button class="btn-download" id="btnDownload" onclick="downloadFile()">
+                    <span id="downloadText">Download File</span>
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="white">
+                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        <path d="M12,19L8,15H10.5V12H13.5V15H16L12,19Z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="button-group">
+            <button class="btn btn-blue" onclick="viewData()">Lihat</button>
+            <button class="btn btn-red">Ganti</button>
+        </div>
+    </div>
+
+    <script>
+        let uploadedFileData = null;
+
+        function toggleMobileMenu() {
+            const navMobile = document.getElementById('navMobile');
+            navMobile.classList.toggle('active');
+        }
+
+        // Load data dari localStorage saat halaman dimuat
+        function loadUploadedData() {
+            const fileData = localStorage.getItem('uploadedFile');
+            
+            if (fileData) {
+                try {
+                    uploadedFileData = JSON.parse(fileData);
+                    console.log('File ditemukan:', uploadedFileData.fileName);
+                    
+                    // Update teks tombol dengan nama file
+                    const downloadText = document.getElementById('downloadText');
+                    downloadText.textContent = `Download ${uploadedFileData.fileName}`;
+                    
+                    // Update status message
+                    const statusMessage = document.getElementById('statusMessage');
+                    statusMessage.className = 'status-success';
+                    statusMessage.textContent = 'Berhasil!!! Surat Telah Disetujui';
+                } catch (error) {
+                    console.error('Error parsing file data:', error);
+                    setNoFileState();
+                }
+            } else {
+                console.log('Tidak ada file yang diupload');
+                setNoFileState();
+            }
+        }
+
+        // Set state ketika tidak ada file
+        function setNoFileState() {
+            const btnDownload = document.getElementById('btnDownload');
+            btnDownload.disabled = true;
+            
+            const statusMessage = document.getElementById('statusMessage');
+            statusMessage.className = 'status-error';
+            statusMessage.textContent = 'Belum ada dokumen yang diupload!';
+            
+            const downloadText = document.getElementById('downloadText');
+            downloadText.textContent = 'Tidak Ada File';
+        }
+
+        // Fungsi untuk view data
+        function viewData() {
+            const formData = localStorage.getItem('formData');
+            
+            if (!formData) {
+                alert('Belum ada data pengajuan surat yang tersimpan.');
+                return;
+            }
+
+            const data = JSON.parse(formData);
+            let message = 'DATA PENGAJUAN SURAT:\n\n';
+            message += `Nama Lengkap: ${data.namaLengkap || '(belum diisi)'}\n`;
+            message += `NIK: ${data.nik || '(belum diisi)'}\n`;
+            message += `Alamat: ${data.alamat || '(belum diisi)'}\n`;
+            message += `File: ${data.fileName || '(belum dipilih)'}`;
+
+            if (uploadedFileData) {
+                message += `\n\nFile yang diupload:\n`;
+                message += `Nama: ${uploadedFileData.fileName}\n`;
+                message += `Tipe: ${uploadedFileData.fileType}\n`;
+                message += `Ukuran: ${(uploadedFileData.fileSize / 1024).toFixed(2)} KB`;
+            }
+
+            alert(message);
+        }
+
+        // Fungsi untuk download file (PDF, DOC, JPG, PNG, dll)
+        function downloadFile() {
+            if (!uploadedFileData) {
+                alert('Tidak ada file yang tersedia untuk didownload.\n\nSilakan upload file terlebih dahulu di halaman Ajukan Surat.');
+                return;
+            }
+
+            try {
+                // Ambil base64 data (format: data:mime/type;base64,xxxxx)
+                const base64Data = uploadedFileData.fileData;
+                
+                // Create blob dari base64
+                const blob = base64ToBlob(base64Data);
+                
+                // Create download link
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                a.download = uploadedFileData.fileName;
+                
+                document.body.appendChild(a);
+                a.click();
+                
+                // Cleanup
+                setTimeout(() => {
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                }, 100);
+                
+                console.log('File berhasil didownload:', uploadedFileData.fileName);
+                
+                // Show success message
+                alert(`File "${uploadedFileData.fileName}" berhasil didownload!`);
+            } catch (error) {
+                console.error('Error saat download:', error);
+                alert('Terjadi kesalahan saat mendownload file.\n\nFile mungkin terlalu besar atau format tidak didukung.\nSilakan coba upload ulang file di halaman Ajukan Surat.');
+            }
+        }
+
+        // Fungsi helper untuk convert base64 ke blob
+        function base64ToBlob(base64Data) {
+            // Split base64 string
+            const parts = base64Data.split(';base64,');
+            const contentType = parts[0].split(':')[1];
+            const raw = window.atob(parts[1]);
+            const rawLength = raw.length;
+            const uInt8Array = new Uint8Array(rawLength);
+
+            for (let i = 0; i < rawLength; ++i) {
+                uInt8Array[i] = raw.charCodeAt(i);
+            }
+
+            return new Blob([uInt8Array], { type: contentType });
+        }
+
+        // Load data saat halaman dibuka
+        window.addEventListener('DOMContentLoaded', function() {
+            loadUploadedData();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - RT 04 Dusun Caturkarya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #4ade80;
+            padding: 1rem;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-container {
+            width: 64px;
+            height: 64px;
+            background-color: white;
+            border: 2px solid #fbbf24;
+            border-radius: 0.375rem;
+            padding: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .header-title h1 {
+            font-size: 1.125rem;
+            font-weight: normal;
+            color: black;
+            line-height: 1.2;
+        }
+
+        .header-title h2 {
+            font-size: 1.5rem;
+            font-weight: normal;
+            color: black;
+            line-height: 1.2;
+        }
+
+        /* Login Container */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+            gap: 1.5rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .login-image {
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            max-width: 600px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .login-form h2 {
+            font-size: 2.5rem;
+            font-weight: normal;
+            margin-bottom: 2rem;
+            color: #1f2937;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background-color: #d1d5db;
+            border: 2px solid transparent;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background-color: #e5e7eb;
+            border-color: #4ade80;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background-color: #4ade80;
+            border: none;
+            font-size: 1.75rem;
+            cursor: pointer;
+            border-radius: 0.375rem;
+            transition: all 0.3s ease;
+            color: black;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: #22c55e;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Welcome Text */
+        .welcome-text {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            margin-top: 2rem;
+        }
+
+        .welcome-text h2 {
+            color: #16a34a;
+            font-size: 1.75rem;
+            font-style: italic;
+            font-weight: normal;
+            line-height: 1.4;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .header {
+                padding: 1rem 2rem;
+            }
+
+            .logo-container {
+                width: 80px;
+                height: 80px;
+            }
+
+            .header-left {
+                gap: 1.25rem;
+            }
+
+            .header-title h1 {
+                font-size: 1.5rem;
+            }
+
+            .header-title h2 {
+                font-size: 1.875rem;
+            }
+
+            .login-container {
+                flex-direction: row;
+                padding: 2.5rem;
+                gap: 2.5rem;
+            }
+
+            .login-image {
+                max-width: 50%;
+            }
+
+            .login-form {
+                max-width: 50%;
+            }
+
+            .login-form h2 {
+                font-size: 3rem;
+            }
+
+            .welcome-text h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .welcome-text h2 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo-container">
+                    <img src="https://www.inhilkab.go.id/assets/portal/img/logos/logo-inhil-big.png" alt="Logo Indragiri Hilir">
+                </div>
+                <div class="header-title">
+                    <h1>RT 04</h1>
+                    <h2>Dusun Caturkarya</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Section -->
+    <div class="login-container">
+        <img class="login-image" src="https://png.pngtree.com/thumb_back/fh260/background/20210902/pngtree-aerial-photography-of-green-rice-seedlings-in-beautiful-rural-agricultural-rice-image_786584.jpg" alt="Pemandangan Sawah">
+        
+        <div class="login-form">
+            <h2>Login</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="nikInput">NIK</label>
+                    <input type="text" id="nikInput" name="nik" placeholder="Masukkan NIK Anda" required>
+                    <div class="error-message" id="nikError">NIK harus diisi</div>
+                </div>
+                <div class="form-group">
+                    <label for="pinInput">PIN</label>
+                    <input type="password" id="pinInput" name="pin" placeholder="Masukkan PIN Anda" required>
+                    <div class="error-message" id="pinError">PIN harus diisi</div>
+                </div>
+                <button type="submit" class="btn-primary" id="loginBtn">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Welcome Text -->
+    <div class="welcome-text">
+        <h2>Selamat Datang Di RT 04 Dusun CaturKarya</h2>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const nikInput = document.getElementById('nikInput');
+            const pinInput = document.getElementById('pinInput');
+            const nikError = document.getElementById('nikError');
+            const pinError = document.getElementById('pinError');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // Reset error messages
+            nikError.classList.remove('show');
+            pinError.classList.remove('show');
+            
+            const nik = nikInput.value.trim();
+            const pin = pinInput.value.trim();
+            
+            // Validasi: NIK dan PIN harus diisi
+            let isValid = true;
+            
+            if (nik === '') {
+                nikError.classList.add('show');
+                nikInput.focus();
+                isValid = false;
+            }
+            
+            if (pin === '') {
+                pinError.classList.add('show');
+                if (isValid) pinInput.focus();
+                isValid = false;
+            }
+            
+            // Jika valid, redirect ke HOME.html
+            if (isValid) {
+                loginBtn.disabled = true;
+                loginBtn.textContent = 'Memproses...';
+                
+                // Simulasi loading (opsional)
+                setTimeout(() => {
+                    window.location.href = 'HOME.html';
+                }, 500);
+            }
+        }
+        
+        // Clear error message saat mengetik
+        document.getElementById('nikInput').addEventListener('input', function() {
+            document.getElementById('nikError').classList.remove('show');
+        });
+        
+        document.getElementById('pinInput').addEventListener('input', function() {
+            document.getElementById('pinError').classList.remove('show');
+        });
+    </script>
+</body>
+</html>

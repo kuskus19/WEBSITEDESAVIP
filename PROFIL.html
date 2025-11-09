@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RT 04 Dusun Caturkarya - Profil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background-color: white;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #4ade80;
+            padding: 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .logo-container {
+            width: 4rem;
+            height: 4rem;
+            background-color: white;
+            border: 2px solid #fbbf24;
+            border-radius: 0.375rem;
+            padding: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .header-title h1 {
+            font-size: 1.125rem;
+            font-weight: normal;
+            color: black;
+        }
+
+        .header-title h2 {
+            font-size: 1.5rem;
+            font-weight: normal;
+            color: black;
+        }
+
+        /* Navigation */
+        .nav-desktop {
+            display: none;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .nav-desktop a {
+            background: none;
+            border: none;
+            color: black;
+            padding: 0.25rem 0.75rem;
+            cursor: pointer;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .nav-desktop a:hover {
+            background-color: #86efac;
+        }
+
+        .nav-desktop a.active {
+            text-decoration: underline;
+        }
+
+        .nav-desktop .separator {
+            color: black;
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+            color: black;
+            border-radius: 0.25rem;
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: #86efac;
+        }
+
+        .nav-mobile {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #22c55e;
+        }
+
+        .nav-mobile.active {
+            display: block;
+        }
+
+        .nav-mobile a {
+            display: block;
+            width: 100%;
+            background: none;
+            border: none;
+            color: black;
+            padding: 0.5rem 0.75rem;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-mobile a:hover {
+            background-color: #86efac;
+        }
+
+        .nav-mobile a.active {
+            text-decoration: underline;
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 56rem;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row label {
+            font-size: 1rem;
+        }
+
+        .form-row input,
+        .form-row select {
+            flex: 1;
+            padding: 0.75rem;
+            background-color: #d1d5db;
+            border: none;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .form-row input.editing,
+        .form-row select.editing {
+            background-color: white;
+            border: 2px solid #4ade80;
+        }
+
+        .form-row input[type="date"] {
+            cursor: pointer;
+        }
+
+        .arrow-box {
+            display: none;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #d1d5db;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .calendar-icon {
+            width: 2rem;
+            height: 2rem;
+            background-color: #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .btn-blue {
+            background-color: #93c5fd;
+        }
+
+        .btn-blue:hover {
+            background-color: #60a5fa;
+        }
+
+        .btn-red {
+            background-color: #fca5a5;
+        }
+
+        .btn-red:hover {
+            background-color: #f87171;
+        }
+
+        .btn-green {
+            background-color: #4ade80;
+            color: white;
+        }
+
+        .btn-green:hover {
+            background-color: #22c55e;
+        }
+
+        .btn-gray {
+            background-color: #9ca3af;
+            color: white;
+        }
+
+        .btn-gray:hover {
+            background-color: #6b7280;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .header {
+                padding: 1rem 2rem;
+            }
+
+            .logo-container {
+                width: 5rem;
+                height: 5rem;
+            }
+
+            .header-title h1 {
+                font-size: 1.5rem;
+            }
+
+            .header-title h2 {
+                font-size: 1.875rem;
+            }
+
+            .nav-desktop {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .form-container {
+                padding: 2.5rem;
+            }
+
+            .form-row {
+                flex-direction: row;
+                align-items: center;
+                gap: 1.25rem;
+            }
+
+            .form-row label {
+                width: 12rem;
+                font-size: 1.125rem;
+            }
+
+            .arrow-box {
+                display: flex;
+            }
+
+            .button-group {
+                justify-content: flex-end;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo-container">
+                    <img src="https://www.inhilkab.go.id/assets/portal/img/logos/logo-inhil-big.png" alt="Logo Indragiri Hilir">
+                </div>
+                <div class="header-title">
+                    <h1>RT 04</h1>
+                    <h2>Dusun Caturkarya</h2>
+                </div>
+            </div>
+            
+            <nav class="nav-desktop" id="navDesktop">
+                <a href="HOME.html">Home</a>
+                <span class="separator">|</span>
+                <a href="AJUKAN SURAT.html">Ajukan Surat</a>
+                <span class="separator">|</span>
+                <a href="STATUS.html">Status</a>
+                <span class="separator">|</span>
+                <a href="PROFIL.html" class="active">Profil</a>
+                <span class="separator">|</span>
+                <a href="LOGIN.html">Logout</a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        
+        <nav class="nav-mobile" id="navMobile">
+            <a href="HOME.html">Home</a>
+            <a href="AJUKAN SURAT.html">Ajukan Surat</a>
+            <a href="STATUS.html">Status</a>
+            <a href="PROFIL.html" class="active">Profil</a>
+            <a href="LOGIN.html">Logout</a>
+        </nav>
+    </div>
+
+    <!-- Profil Page -->
+    <div class="form-container">
+        <div class="form-row">
+            <label>Nama Lengkap :</label>
+            <input type="text" id="namaLengkap" readonly>
+            <div class="arrow-box">→</div>
+        </div>
+        <div class="form-row">
+            <label>NIK :</label>
+            <input type="text" id="nik" readonly>
+            <div class="arrow-box">→</div>
+        </div>
+        <div class="form-row">
+            <label>Tempat Lahir :</label>
+            <input type="text" id="tempatLahir" readonly>
+            <div class="arrow-box">→</div>
+        </div>
+        <div class="form-row">
+            <label>Tanggal Lahir :</label>
+            <input type="text" id="tanggalLahirText" readonly>
+            <input type="date" id="tanggalLahirDate" class="hidden">
+            <div class="calendar-icon">📅</div>
+        </div>
+        <div class="form-row">
+            <label>Jenis Kelamin :</label>
+            <input type="text" id="jenisKelaminText" readonly>
+            <select id="jenisKelaminSelect" class="hidden">
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select>
+            <div class="arrow-box">→</div>
+        </div>
+        <div class="form-row">
+            <label>Alamat :</label>
+            <input type="text" id="alamat" readonly>
+            <div class="arrow-box">→</div>
+        </div>
+        <div class="form-row">
+            <label>Agama :</label>
+            <input type="text" id="agamaText" readonly>
+            <select id="agamaSelect" class="hidden">
+                <option value="Islam">Islam</option>
+                <option value="Kristen">Kristen</option>
+                <option value="Katolik">Katolik</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Buddha">Buddha</option>
+                <option value="Konghucu">Konghucu</option>
+            </select>
+            <div class="arrow-box">→</div>
+        </div>
+        <div class="form-row">
+            <label>Status Perkawinan :</label>
+            <input type="text" id="statusPerkawinanText" readonly>
+            <select id="statusPerkawinanSelect" class="hidden">
+                <option value="Belum Kawin">Belum Kawin</option>
+                <option value="Kawin">Kawin</option>
+                <option value="Cerai Hidup">Cerai Hidup</option>
+                <option value="Cerai Mati">Cerai Mati</option>
+            </select>
+            <div class="arrow-box">→</div>
+        </div>
+        <div class="form-row">
+            <label>Pekerjaan :</label>
+            <input type="text" id="pekerjaan" readonly>
+            <div class="arrow-box">→</div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="button-group" id="viewButtons">
+            <button class="btn btn-blue">Lihat</button>
+            <button class="btn btn-red" onclick="editProfile()">Edit Profil</button>
+        </div>
+        <div class="button-group hidden" id="editButtons">
+            <button class="btn btn-green" onclick="saveProfile()">Simpan</button>
+            <button class="btn btn-gray" onclick="cancelEdit()">Batal</button>
+        </div>
+    </div>
+
+    <script>
+        // Data profil default
+        const defaultProfile = {
+            namaLengkap: 'Ahmad Setiawan',
+            nik: '1471234567890123',
+            tempatLahir: 'Tembilahan',
+            tanggalLahir: '1990-08-15',
+            jenisKelamin: 'Laki-laki',
+            alamat: 'RT 04 Dusun Caturkarya',
+            agama: 'Islam',
+            statusPerkawinan: 'Kawin',
+            pekerjaan: 'Petani'
+        };
+
+        let isEditing = false;
+        let backupData = {};
+
+        // Fungsi untuk format tanggal dari YYYY-MM-DD ke DD Month YYYY
+        function formatDateToIndonesian(dateString) {
+            const months = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            const [year, month, day] = dateString.split('-');
+            return `${parseInt(day)} ${months[parseInt(month) - 1]} ${year}`;
+        }
+
+        // Fungsi untuk load data dari localStorage atau gunakan default
+        function loadProfile() {
+            const savedProfile = localStorage.getItem('profileData');
+            const profileData = savedProfile ? JSON.parse(savedProfile) : defaultProfile;
+            
+            document.getElementById('namaLengkap').value = profileData.namaLengkap;
+            document.getElementById('nik').value = profileData.nik;
+            document.getElementById('tempatLahir').value = profileData.tempatLahir;
+            document.getElementById('tanggalLahirText').value = formatDateToIndonesian(profileData.tanggalLahir);
+            document.getElementById('tanggalLahirDate').value = profileData.tanggalLahir;
+            document.getElementById('jenisKelaminText').value = profileData.jenisKelamin;
+            document.getElementById('jenisKelaminSelect').value = profileData.jenisKelamin;
+            document.getElementById('alamat').value = profileData.alamat;
+            document.getElementById('agamaText').value = profileData.agama;
+            document.getElementById('agamaSelect').value = profileData.agama;
+            document.getElementById('statusPerkawinanText').value = profileData.statusPerkawinan;
+            document.getElementById('statusPerkawinanSelect').value = profileData.statusPerkawinan;
+            document.getElementById('pekerjaan').value = profileData.pekerjaan;
+        }
+
+        // Fungsi untuk toggle mobile menu
+        function toggleMobileMenu() {
+            const navMobile = document.getElementById('navMobile');
+            navMobile.classList.toggle('active');
+        }
+
+        // Fungsi untuk edit profile
+        function editProfile() {
+            isEditing = true;
+            
+            // Backup data sebelum edit
+            backupData = {
+                namaLengkap: document.getElementById('namaLengkap').value,
+                nik: document.getElementById('nik').value,
+                tempatLahir: document.getElementById('tempatLahir').value,
+                tanggalLahir: document.getElementById('tanggalLahirDate').value,
+                jenisKelamin: document.getElementById('jenisKelaminText').value,
+                alamat: document.getElementById('alamat').value,
+                agama: document.getElementById('agamaText').value,
+                statusPerkawinan: document.getElementById('statusPerkawinanText').value,
+                pekerjaan: document.getElementById('pekerjaan').value
+            };
+
+            // Enable editing untuk input text
+            document.getElementById('namaLengkap').removeAttribute('readonly');
+            document.getElementById('namaLengkap').classList.add('editing');
+            
+            document.getElementById('nik').removeAttribute('readonly');
+            document.getElementById('nik').classList.add('editing');
+            
+            document.getElementById('tempatLahir').removeAttribute('readonly');
+            document.getElementById('tempatLahir').classList.add('editing');
+            
+            document.getElementById('alamat').removeAttribute('readonly');
+            document.getElementById('alamat').classList.add('editing');
+            
+            document.getElementById('pekerjaan').removeAttribute('readonly');
+            document.getElementById('pekerjaan').classList.add('editing');
+
+            // Switch ke date picker untuk tanggal lahir
+            document.getElementById('tanggalLahirText').classList.add('hidden');
+            document.getElementById('tanggalLahirDate').classList.remove('hidden');
+            document.getElementById('tanggalLahirDate').classList.add('editing');
+
+            // Switch ke dropdown untuk jenis kelamin
+            document.getElementById('jenisKelaminText').classList.add('hidden');
+            document.getElementById('jenisKelaminSelect').classList.remove('hidden');
+            document.getElementById('jenisKelaminSelect').classList.add('editing');
+
+            // Switch ke dropdown untuk agama
+            document.getElementById('agamaText').classList.add('hidden');
+            document.getElementById('agamaSelect').classList.remove('hidden');
+            document.getElementById('agamaSelect').classList.add('editing');
+
+            // Switch ke dropdown untuk status perkawinan
+            document.getElementById('statusPerkawinanText').classList.add('hidden');
+            document.getElementById('statusPerkawinanSelect').classList.remove('hidden');
+            document.getElementById('statusPerkawinanSelect').classList.add('editing');
+
+            // Switch buttons
+            document.getElementById('viewButtons').classList.add('hidden');
+            document.getElementById('editButtons').classList.remove('hidden');
+        }
+
+        // Fungsi untuk save profile
+        function saveProfile() {
+            const profileData = {
+                namaLengkap: document.getElementById('namaLengkap').value,
+                nik: document.getElementById('nik').value,
+                tempatLahir: document.getElementById('tempatLahir').value,
+                tanggalLahir: document.getElementById('tanggalLahirDate').value,
+                jenisKelamin: document.getElementById('jenisKelaminSelect').value,
+                alamat: document.getElementById('alamat').value,
+                agama: document.getElementById('agamaSelect').value,
+                statusPerkawinan: document.getElementById('statusPerkawinanSelect').value,
+                pekerjaan: document.getElementById('pekerjaan').value
+            };
+
+            // Simpan ke localStorage
+            localStorage.setItem('profileData', JSON.stringify(profileData));
+
+            // Update tampilan text
+            document.getElementById('tanggalLahirText').value = formatDateToIndonesian(profileData.tanggalLahir);
+            document.getElementById('jenisKelaminText').value = profileData.jenisKelamin;
+            document.getElementById('agamaText').value = profileData.agama;
+            document.getElementById('statusPerkawinanText').value = profileData.statusPerkawinan;
+
+            // Exit edit mode
+            exitEditMode();
+        }
+
+        // Fungsi untuk cancel edit
+        function cancelEdit() {
+            // Restore backup data
+            document.getElementById('namaLengkap').value = backupData.namaLengkap;
+            document.getElementById('nik').value = backupData.nik;
+            document.getElementById('tempatLahir').value = backupData.tempatLahir;
+            document.getElementById('tanggalLahirDate').value = backupData.tanggalLahir;
+            document.getElementById('jenisKelaminSelect').value = backupData.jenisKelamin;
+            document.getElementById('alamat').value = backupData.alamat;
+            document.getElementById('agamaSelect').value = backupData.agama;
+            document.getElementById('statusPerkawinanSelect').value = backupData.statusPerkawinan;
+            document.getElementById('pekerjaan').value = backupData.pekerjaan;
+
+            // Exit edit mode
+            exitEditMode();
+        }
+
+        // Fungsi untuk keluar dari edit mode
+        function exitEditMode() {
+            isEditing = false;
+
+            // Disable editing
+            document.getElementById('namaLengkap').setAttribute('readonly', 'readonly');
+            document.getElementById('namaLengkap').classList.remove('editing');
+            
+            document.getElementById('nik').setAttribute('readonly', 'readonly');
+            document.getElementById('nik').classList.remove('editing');
+            
+            document.getElementById('tempatLahir').setAttribute('readonly', 'readonly');
+            document.getElementById('tempatLahir').classList.remove('editing');
+            
+            document.getElementById('alamat').setAttribute('readonly', 'readonly');
+            document.getElementById('alamat').classList.remove('editing');
+            
+            document.getElementById('pekerjaan').setAttribute('readonly', 'readonly');
+            document.getElementById('pekerjaan').classList.remove('editing');
+
+            // Switch back ke text display
+            document.getElementById('tanggalLahirText').classList.remove('hidden');
+            document.getElementById('tanggalLahirDate').classList.add('hidden');
+            document.getElementById('tanggalLahirDate').classList.remove('editing');
+
+            document.getElementById('jenisKelaminText').classList.remove('hidden');
+            document.getElementById('jenisKelaminSelect').classList.add('hidden');
+            document.getElementById('jenisKelaminSelect').classList.remove('editing');
+
+            document.getElementById('agamaText').classList.remove('hidden');
+            document.getElementById('agamaSelect').classList.add('hidden');
+            document.getElementById('agamaSelect').classList.remove('editing');
+
+            document.getElementById('statusPerkawinanText').classList.remove('hidden');
+            document.getElementById('statusPerkawinanSelect').classList.add('hidden');
+            document.getElementById('statusPerkawinanSelect').classList.remove('editing');
+
+            // Switch buttons
+            document.getElementById('viewButtons').classList.remove('hidden');
+            document.getElementById('editButtons').classList.add('hidden');
+        }
+
+        // Load profile saat halaman dibuka
+        window.addEventListener('DOMContentLoaded', function() {
+            loadProfile();
+        });
+    </script>
+</body>
+</html>
